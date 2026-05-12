@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>Admin · ProtectAnimals</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐾%3C/text%3E%3C/svg%3E" />
+</head>
+<body class="admin-body">
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-icon">🐾</span>
+      <span class="brand-text">ProtectAnimals</span>
+      <span class="brand-tag">Admin</span>
+    </a>
+    <nav class="site-nav">
+      <a href="index.html" class="nav-link">← Back to feed</a>
+      <button id="logoutBtn" class="nav-link nav-link-muted hidden">Sign out</button>
+    </nav>
+  </header>
+
+  <main class="admin-main">
+    <section id="loginSection" class="auth-card">
+      <h1>Superuser sign in</h1>
+      <p class="muted">Only authorized administrators can sign in to delete reports.</p>
+      <form id="loginForm" class="auth-form">
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input type="email" id="emailInput" required autocomplete="email" />
+        </label>
+        <label class="field">
+          <span class="field-label">Password</span>
+          <input type="password" id="passwordInput" required autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn-primary" id="loginBtn">Sign in</button>
+        <p id="loginError" class="error-text hidden"></p>
+      </form>
+    </section>
+
+    <section id="adminSection" class="hidden">
+      <div class="feed-header">
+        <h1 class="section-title">All reports</h1>
+        <div class="feed-meta" id="adminMeta">Loading…</div>
+      </div>
+      <div id="adminGrid" class="feed-grid admin-grid"></div>
+      <div id="adminEmpty" class="feed-empty hidden">
+        <div class="empty-illustration">🌱</div>
+        <h3>No reports to manage</h3>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-cancel></div>
+    <div class="modal-panel modal-confirm">
+      <h3>Delete this report?</h3>
+      <p class="muted">This permanently removes the video from the CDN and the database. This action cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn-ghost" data-cancel>Cancel</button>
+        <button class="btn-danger" id="confirmDeleteBtn">Delete permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video player modal -->
+  <div id="playerModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-player></div>
+    <div class="modal-panel modal-player">
+      <button class="modal-close" data-close-player aria-label="Close">&times;</button>
+      <video id="playerVideo" controls playsinline></video>
+      <div class="player-meta" id="playerMeta"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

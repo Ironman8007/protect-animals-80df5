@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="description" content="Report animal abuse in your community. Record, upload, and help authorities respond faster." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ProtectAnimals — Report Animal Abuse</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐾%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="brand">
+      <span class="brand-icon">🐾</span>
+      <span class="brand-text">ProtectAnimals</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#feed" class="nav-link">Reports</a>
+      <a href="admin.html" class="nav-link nav-link-muted">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          Public Safety Network
+        </div>
+        <h1 class="hero-title">
+          See something. <span class="accent-text">Say something.</span>
+          <br />Save a life.
+        </h1>
+        <p class="hero-subtitle">
+          Record and report animal abuse in seconds. Your video goes to a public feed visible to
+          authorities, rescuers, and your community.
+        </p>
+        <button id="reportBtn" class="btn-primary btn-xl">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="12" r="6" />
+          </svg>
+          Report Animal Abuse
+        </button>
+        <p class="hero-note">
+          Anonymous · No account required · End-to-end via secure CDN
+        </p>
+      </div>
+    </section>
+
+    <section id="feed" class="feed-section">
+      <div class="feed-header">
+        <h2 class="section-title">Recent Reports</h2>
+        <div class="feed-meta" id="feedMeta">Loading…</div>
+      </div>
+      <div id="feedGrid" class="feed-grid">
+        <!-- cards injected here -->
+      </div>
+      <div id="feedEmpty" class="feed-empty hidden">
+        <div class="empty-illustration">🌱</div>
+        <h3>No reports yet</h3>
+        <p>Be the first to make a difference. Tap the button above to report.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Built for animal welfare. If an animal is in immediate danger, also call your local
+      authorities.
+    </p>
+  </footer>
+
+  <!-- Recording Modal -->
+  <div id="recordModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Record report">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <button class="modal-close" data-close aria-label="Close">&times;</button>
+
+      <div class="record-stage" data-stage="permission">
+        <h2>Camera access needed</h2>
+        <p class="muted">We'll ask your browser for camera and microphone permission.</p>
+        <button id="startCameraBtn" class="btn-primary">Enable Camera</button>
+        <p id="permissionError" class="error-text hidden"></p>
+      </div>
+
+      <div class="record-stage hidden" data-stage="recording">
+        <div class="video-wrap">
+          <video id="liveVideo" autoplay muted playsinline></video>
+          <div class="record-indicator hidden" id="recIndicator">
+            <span class="rec-dot"></span>
+            <span id="recTimer">0:00</span>
+          </div>
+          <button id="flipCamBtn" class="flip-btn" aria-label="Flip camera">⟳</button>
+        </div>
+        <div class="record-controls">
+          <button id="recordToggleBtn" class="record-fab" aria-label="Start recording">
+            <span class="record-fab-inner"></span>
+          </button>
+          <p class="record-hint" id="recordHint">Tap to start recording (max 60s)</p>
+        </div>
+      </div>
+
+      <div class="record-stage hidden" data-stage="preview">
+        <div class="video-wrap">
+          <video id="previewVideo" controls playsinline></video>
+        </div>
+        <form id="reportForm" class="report-form">
+          <label class="field">
+            <span class="field-label">Location (optional)</span>
+            <input type="text" id="locationInput" placeholder="e.g. Main St & 5th Ave, Springfield" maxlength="120" />
+          </label>
+          <label class="field">
+            <span class="field-label">Description (optional)</span>
+            <textarea id="descriptionInput" rows="3" placeholder="What did you witness?" maxlength="500"></textarea>
+          </label>
+          <label class="field">
+            <span class="field-label">Your name (optional, anonymous if blank)</span>
+            <input type="text" id="reporterInput" placeholder="Anonymous" maxlength="60" />
+          </label>
+          <div class="preview-actions">
+            <button type="button" id="retakeBtn" class="btn-ghost">Retake</button>
+            <button type="submit" class="btn-primary" id="submitBtn">
+              <span class="btn-label">Submit Report</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="record-stage hidden" data-stage="uploading">
+        <div class="upload-state">
+          <div class="spinner"></div>
+          <h3>Uploading evidence…</h3>
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          <p class="muted" id="uploadStatus">Encrypting and uploading…</p>
+        </div>
+      </div>
+
+      <div class="record-stage hidden" data-stage="success">
+        <div class="success-state">
+          <div class="success-check">✓</div>
+          <h3>Report submitted</h3>
+          <p class="muted">Thank you. Your report is now public and helps make our community safer.</p>
+          <button id="doneBtn" class="btn-primary">Done</button>
+        </div>
+      </div>
+
+      <div class="record-stage hidden" data-stage="error">
+        <div class="error-state">
+          <div class="error-icon">!</div>
+          <h3>Something went wrong</h3>
+          <p class="muted" id="errorText">Please try again.</p>
+          <button id="errorRetryBtn" class="btn-primary">Try Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video player modal -->
+  <div id="playerModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-player></div>
+    <div class="modal-panel modal-player">
+      <button class="modal-close" data-close-player aria-label="Close">&times;</button>
+      <video id="playerVideo" controls playsinline></video>
+      <div class="player-meta" id="playerMeta"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
