@@ -10,7 +10,7 @@ window.APP_CONFIG = {
   supabaseAnonKey: "sb_publishable_EDEu8ajygy5ldZFhF8ufUw_7WnoeBkv",
 
   // Cloudinary — get from Dashboard
-  cloudinaryCloudName: "YOUR_CLOUD_NAME",      // shown on the Cloudinary dashboard
+  cloudinaryCloudName: "dibv8xta4",
   cloudinaryUploadPreset: "protect_animals",   // unsigned upload preset name you create (see README)
 
   // Recording
