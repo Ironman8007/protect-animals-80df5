@@ -7,7 +7,7 @@
 window.APP_CONFIG = {
   // Supabase — get from Project Settings → API
   supabaseUrl: "https://wjszvxbiqewrsrxjskar.supabase.co",
-  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indqc3p2eGJpcWV3cnNyeGpza2FyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1NDU0MDIsImV4cCI6MjA5NDEyMTQwMn0.gsXJ3e0rbm1njSUkHrP6aB1IgWa2BAs2Z5EVNnVdZRE",
+  supabaseAnonKey: "sb_publishable_EDEu8ajygy5ldZFhF8ufUw_7WnoeBkv",
 
   // Cloudinary — get from Dashboard
   cloudinaryCloudName: "YOUR_CLOUD_NAME",      // shown on the Cloudinary dashboard
